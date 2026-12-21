@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import { nav, site } from '../data/site';
+const companies = (await getCollection('companies')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap top">
+    <div class="about">
+      <img src="/brand/begi-group-logo-white.svg" alt="Begi Group" width="120" height="56" />
+      <p>{site.description}</p>
+    </div>
+    <div>
+      <h2>Our companies</h2>
+      <ul>
+        {companies.map((c) => (
+          <li>{c.data.url ? <a href={c.data.url} rel="noopener" target="_blank">{c.data.name}</a> : <span>{c.data.name}</span>}</li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>The group</h2>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get in touch</h2>
+      <ul class="contact">
+        <li>{site.contact.address}</li>
+        <li><a href={`tel:${site.contact.phone.replace(/\s/g, '')}`}>{site.contact.phone}</a></li>
+        <li><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <p>© {year} Begi Group. All rights reserved.</p>
+    <p><a href="/privacy">Privacy notice</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--navy-ink); color: #aab2cb; font-size: 0.95rem; }
+  .top { display: grid; gap: 2.5rem; grid-template-columns: 1.6fr repeat(3, 1fr); padding-block: 4rem 3rem; }
+  .about img { height: 52px; width: auto; margin-bottom: 1.25rem; }
+  .about p { max-width: 26rem; }
+  h2 { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; margin-bottom: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+  a { color: #d6dbea; text-decoration: none; }
+  a:hover { color: var(--green); }
+  .bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid rgb(255 255 255 / 10%); padding-block: 1.25rem; font-size: 0.85rem; }
+  .bottom p { margin: 0; }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .top { grid-template-columns: 1fr; } }
+</style>

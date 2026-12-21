@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Tbc from '../../components/Tbc.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('jobs');
+  return jobs.filter((j) => j.data.open).map((job) => ({ params: { slug: job.id }, props: { job } }));
+}
+const { job } = Astro.props;
+const { Content } = await render(job);
+const d = job.data;
+// Applications are emailed to HR (PRD §15: Odoo Recruitment is not used).
+const subject = encodeURIComponent(`Application: ${d.title} (${d.company})`);
+---
+<Base title={`${d.title}, ${d.company}`} description={d.summary}>
+  <PageHero eyebrow={`Careers · ${d.company}`} title={d.title} lead={d.summary} />
+  <section class="section">
+    <div class="wrap job">
+      <article class="prose">
+        {d.tbc && <p><Tbc label="Sample role" /></p>}
+        <Content />
+      </article>
+      <aside class="card">
+        <dl>
+          <dt>Company</dt><dd>{d.company}</dd>
+          <dt>Location</dt><dd>{d.location}</dd>
+          <dt>Type</dt><dd>{d.type}</dd>
+          <dt>Level</dt><dd>{d.level}</dd>
+          {d.closes && <><dt>Closes</dt><dd>{d.closes.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</dd></>}
+        </dl>
+        <a class="btn btn--green" href={`mailto:${site.contact.careersEmail}?subject=${subject}`}>Apply by email</a>
+        <p class="hint">Send your CV and a short note on why the role suits you to {site.contact.careersEmail}.</p>
+        <a class="link-arrow" href="/careers">All roles</a>
+      </aside>
+    </div>
+  </section>
+</Base>
+<style>
+  .job { display: grid; grid-template-columns: 1fr 340px; gap: 3rem; align-items: start; }
+  aside { position: sticky; top: 100px; box-shadow: var(--shadow); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; margin: 0 0 1.5rem; }
+  dt { font-weight: 600; color: var(--muted); }
+  dd { margin: 0; }
+  aside .btn { width: 100%; justify-content: center; }
+  .hint { font-size: 0.88rem; color: var(--muted); margin: 0.9rem 0 1.2rem; }
+  @media (max-width: 900px) { .job { grid-template-columns: 1fr; } aside { position: static; } }
+</style>

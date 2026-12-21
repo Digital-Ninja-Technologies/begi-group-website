@@ -1,0 +1,39 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Tbc from './Tbc.astro';
+interface Props { company: CollectionEntry<'companies'>; detailed?: boolean }
+const { company, detailed = false } = Astro.props;
+const c = company.data;
+---
+<article class="company card">
+  <div class="logo">
+    {c.logo ? <img src={c.logo} alt={`${c.name} logo`} loading="lazy" /> : <span class="wordmark">{c.name}</span>}
+  </div>
+  <p class="sector">{c.sector}</p>
+  <h3>{c.shortName ? `${c.name} (${c.shortName})` : c.name}<Tbc show={c.tbc} /></h3>
+  <p>{c.summary}</p>
+  {detailed && c.services.length > 0 && (
+    <ul class="services">{c.services.map((s) => <li>{s}</li>)}</ul>
+  )}
+  <div class="foot">
+    {c.status === 'coming-soon'
+      ? <span class="soon">Coming soon</span>
+      : c.url
+        ? <a class="link-arrow" href={c.url} target="_blank" rel="noopener">Visit {c.shortName ?? c.name}</a>
+        : <span class="soon">Website to follow</span>}
+  </div>
+</article>
+
+<style>
+  .company { display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; border-top: 4px solid var(--green); }
+  .company:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+  .logo { height: 64px; display: flex; align-items: center; margin-bottom: 1.25rem; }
+  .logo img { max-height: 56px; width: auto; max-width: 200px; }
+  .wordmark { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; color: var(--navy-deep); letter-spacing: -0.02em; border-left: 6px solid var(--green); padding-left: 0.7rem; }
+  .sector { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--olive); margin-bottom: 0.4rem; }
+  .services { padding: 0; list-style: none; margin: 0 0 1.25rem; display: grid; gap: 0.4rem; font-size: 0.95rem; }
+  .services li { padding-left: 1.1rem; position: relative; }
+  .services li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; background: var(--green); }
+  .foot { margin-top: auto; padding-top: 0.5rem; }
+  .soon { font-family: var(--font-head); font-weight: 700; color: var(--muted); }
+</style>

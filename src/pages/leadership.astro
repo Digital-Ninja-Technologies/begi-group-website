@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tbc from '../components/Tbc.astro';
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const founder = people.find((p) => p.data.group === 'founder');
+const board = people.filter((p) => p.data.group === 'board');
+const management = people.filter((p) => p.data.group === 'management');
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+<Base title="Leadership & governance" description="Begi Group's founder, board of directors and management team, and how the group is governed.">
+  <PageHero eyebrow="Leadership & governance" title="The people accountable for the group." lead="Our board sets direction and holds management to account. Each company is run by its own managing director, reporting to the group." />
+
+  {founder && (
+    <section class="section">
+      <div class="wrap founder">
+        <div class="portrait" aria-hidden="true">{founder.data.photo ? <img src={founder.data.photo} alt="" /> : <span>{initials(founder.data.name)}</span>}</div>
+        <div>
+          <p class="eyebrow">Founder's story</p>
+          <h2>{founder.data.name}<Tbc show={founder.data.tbc} /></h2>
+          <p class="role">{founder.data.role}</p>
+          <p class="lead">{founder.data.bio}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <p class="eyebrow">Board of directors</p>
+      <h2>Board</h2>
+      <div class="grid grid--3 people">
+        {board.map((p) => (
+          <article class="person card">
+            <div class="avatar" aria-hidden="true">{p.data.photo ? <img src={p.data.photo} alt="" /> : initials(p.data.name)}</div>
+            <h3>{p.data.name}<Tbc show={p.data.tbc} /></h3>
+            <p class="role">{p.data.role}</p>
+            <p>{p.data.bio}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Management</p>
+      <h2>Executive team</h2>
+      <div class="grid grid--4 people">
+        {management.map((p) => (
+          <article class="person card">
+            <div class="avatar" aria-hidden="true">{p.data.photo ? <img src={p.data.photo} alt="" /> : initials(p.data.name)}</div>
+            <h3>{p.data.name}<Tbc show={p.data.tbc} /></h3>
+            <p class="role">{p.data.role}</p>
+            <p>{p.data.bio}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="wrap gov">
+      <div>
+        <p class="eyebrow">Governance<Tbc /></p>
+        <h2>How the group is governed</h2>
+      </div>
+      <ul>
+        <li><strong>Group board</strong> sets strategy, approves budgets and major contracts, and oversees risk.</li>
+        <li><strong>Company leadership</strong>: each company has its own managing director and reports monthly to the group.</li>
+        <li><strong>Finance and audit</strong>: group finance consolidates reporting; accounts are independently audited each year.</li>
+        <li><strong>Data protection</strong>: all companies handle personal data under the Nigeria Data Protection Act 2023.</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .founder { display: grid; grid-template-columns: 320px 1fr; gap: 3.5rem; align-items: center; }
+  .portrait { aspect-ratio: 4 / 5; background: var(--navy-deep); display: grid; place-items: center; position: relative; border-radius: var(--radius); overflow: hidden; }
+  .portrait::before { content: ''; position: absolute; top: 12%; left: 12%; right: 12%; height: 18px; background: linear-gradient(90deg, var(--green) 0 68%, transparent 68% 76%, var(--green) 76%); }
+  .portrait span { font-family: var(--font-head); font-weight: 800; font-size: 5rem; color: #fff; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .role { font-weight: 600; color: var(--green-dark); }
+  .people { margin-top: 2rem; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--navy-deep); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 1.4rem; margin-bottom: 1.1rem; overflow: hidden; border: 3px solid var(--green); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .person .role { margin-bottom: 0.6rem; }
+  .gov { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+  .gov ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  .gov li { padding-left: 1.4rem; position: relative; color: #c3c9dd; }
+  .gov li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 9px; height: 9px; background: var(--green); }
+  .gov strong { color: #fff; }
+  @media (max-width: 860px) { .founder, .gov { grid-template-columns: 1fr; } .portrait { max-width: 280px; } }
+</style>

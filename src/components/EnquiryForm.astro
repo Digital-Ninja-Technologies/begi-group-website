@@ -1,0 +1,69 @@
+---
+import { site } from '../data/site';
+interface Props { kind: 'investor' | 'contact'; fallbackEmail: string }
+const { kind, fallbackEmail } = Astro.props;
+const success = kind === 'investor'
+  ? 'Thank you. Our investor relations team will review your enquiry and contact you.'
+  : 'Thank you. We have received your message and will reply within two working days.';
+---
+<form class="form" data-enquiry action={site.formsEndpoint || undefined} method="post" data-fallback-email={fallbackEmail} data-success={success}>
+  <input type="hidden" name="form" value={kind} />
+  <input type="hidden" name="ref" value="" />
+  <div class="row">
+    <div class="field"><label for={`${kind}-name`}>Full name</label><input id={`${kind}-name`} name="name" required autocomplete="name" /></div>
+    <div class="field"><label for={`${kind}-org`}>Organisation{kind === 'contact' && ' (optional)'}</label><input id={`${kind}-org`} name="organisation" autocomplete="organization" required={kind === 'investor'} /></div>
+  </div>
+  <div class="row">
+    <div class="field"><label for={`${kind}-email`}>Email</label><input id={`${kind}-email`} name="email" type="email" required autocomplete="email" /></div>
+    <div class="field"><label for={`${kind}-phone`}>Phone</label><input id={`${kind}-phone`} name="phone" type="tel" autocomplete="tel" required={kind === 'investor'} /></div>
+  </div>
+  {kind === 'investor' ? (
+    <div class="row">
+      <div class="field">
+        <label for="investor-type">You are</label>
+        <select id="investor-type" name="investor_type" required>
+          <option value="">Choose one</option>
+          <option>Private investor</option>
+          <option>Institutional investor or fund</option>
+          <option>Strategic or corporate partner</option>
+          <option>Lender or financial institution</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="investor-interest">Interest</label>
+        <select id="investor-interest" name="interest" required>
+          <option value="">Choose one</option>
+          <option>The group as a whole</option>
+          <option>Begi Paramount</option>
+          <option>BFM</option>
+          <option>Begi Clean</option>
+          <option>Gavikina Energy</option>
+          <option>Partnership or joint venture</option>
+        </select>
+      </div>
+    </div>
+  ) : (
+    <div class="field">
+      <label for="contact-topic">What is it about?</label>
+      <select id="contact-topic" name="topic" required>
+        <option value="">Choose one</option>
+        <option>General enquiry</option>
+        <option>Services from one of our companies</option>
+        <option>Partnership</option>
+        <option>Media</option>
+        <option>Careers</option>
+      </select>
+    </div>
+  )}
+  <div class="field">
+    <label for={`${kind}-message`}>{kind === 'investor' ? 'Tell us about your interest' : 'Message'}</label>
+    <textarea id={`${kind}-message`} name="message" required></textarea>
+  </div>
+  <label class="check">
+    <input type="checkbox" name="consent" value="yes" required />
+    <span>I agree that Begi Group may use these details to respond to my enquiry, as set out in the <a href="/privacy">privacy notice</a>.</span>
+  </label>
+  <div><button class="btn btn--navy" type="submit">{kind === 'investor' ? 'Send enquiry' : 'Send message'}</button></div>
+  <p class="form-status" role="status" tabindex="-1" hidden></p>
+</form>

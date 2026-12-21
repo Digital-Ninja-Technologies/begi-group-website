@@ -1,0 +1,197 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CompanyCard from '../components/CompanyCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import Tbc from '../components/Tbc.astro';
+import { stats } from '../data/site';
+
+const companies = (await getCollection('companies')).sort((a, b) => a.data.order - b.data.order);
+const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const jobs = (await getCollection('jobs')).filter((j) => j.data.open);
+
+const sectors = [
+  { name: 'Procurement & projects', text: 'Supply, tenders and project delivery for government, institutions and corporates.', company: 'Begi Paramount' },
+  { name: 'Facility management', text: 'Maintenance, power, hygiene and amenities, run under one contract.', company: 'BFM' },
+  { name: 'Cleaning services', text: 'Supervised, quality-audited cleaning teams for every kind of site.', company: 'Begi Clean' },
+  { name: 'Energy', text: 'Energy solutions for homes and businesses.', company: 'Gavikina Energy', tbc: true },
+];
+---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Begi Group</p>
+        <h1>The services that keep Nigerian business running.</h1>
+        <p class="lead">One group, specialist companies: procurement, facility management, cleaning and energy, each run to international standards and accountable to every client it serves.</p>
+        <div class="actions">
+          <a class="btn btn--green" href="/companies">Explore our companies</a>
+          <a class="btn btn--ghost" href="/investors">Invest with us</a>
+        </div>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <div class="mark-bars"><span></span><span></span></div>
+        <ul class="mark-list">
+          {companies.map((c) => <li>{c.data.shortName ?? c.data.name}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-band" aria-label="The group at a glance">
+    <div class="wrap stats">
+      {stats.map((s) => (
+        <div class="stat">
+          <p class="num">{s.value}<Tbc show={s.tbc} /></p>
+          <p class="label">{s.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap vision">
+      <div>
+        <p class="eyebrow">Our vision</p>
+        <h2>Building African service companies that last for generations.</h2>
+      </div>
+      <div>
+        <p class="lead">Begi Group brings together businesses that keep buildings, projects and supply chains working. Each company has its own leadership, brand and clients. The group gives them shared standards, capital and governance, so they can win and keep larger contracts.<Tbc /></p>
+        <a class="link-arrow" href="/about">About the group</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Our companies</p>
+          <h2>Specialists in their field, one group behind them.</h2>
+        </div>
+        <a class="link-arrow" href="/companies">All companies</a>
+      </div>
+      <div class="grid grid--3">
+        {companies.map((c) => <CompanyCard company={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Sectors</p>
+          <h2>Where we work</h2>
+        </div>
+      </div>
+      <div class="grid grid--4 sectors">
+        {sectors.map((s, i) => (
+          <div class="sector">
+            <span class="idx">0{i + 1}</span>
+            <h3>{s.name}<Tbc show={!!s.tbc} /></h3>
+            <p>{s.text}</p>
+            <p class="by">{s.company}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy invest">
+    <div class="wrap invest-grid">
+      <div>
+        <p class="eyebrow">Investors & partners</p>
+        <h2>A diversified group with recurring, contract-based revenue.</h2>
+        <p class="lead">Long-term facility and cleaning contracts, a procurement business with institutional clients, and an energy arm. We welcome conversations with investors and strategic partners.</p>
+        <a class="btn btn--green" href="/investors">Investor enquiries</a>
+      </div>
+      <ul class="pillars">
+        <li><strong>Recurring revenue</strong><span>Multi-year service contracts across corporate and industrial clients.</span></li>
+        <li><strong>Diversified</strong><span>Four sectors, so no single market drives the group.</span></li>
+        <li><strong>Digital operations</strong><span>Every request, inspection and invoice tracked in one system.</span></li>
+        <li><strong>Governance</strong><span>Group board oversight and audited reporting.<Tbc /></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">News & impact</p>
+          <h2>Latest from the group</h2>
+        </div>
+        <a class="link-arrow" href="/news">All news</a>
+      </div>
+      <div class="grid grid--3">
+        {news.map((p) => <NewsCard post={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap careers">
+      <div>
+        <p class="eyebrow">Careers</p>
+        <h2>Build your career across the group.</h2>
+        <p class="lead">From site teams to the boardroom, we hire people who take pride in doing the job properly. {jobs.length > 0 ? `${jobs.length} open role${jobs.length > 1 ? 's' : ''} right now.` : ''}</p>
+      </div>
+      <a class="btn btn--navy" href="/careers">See open roles</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--navy-deep); color: #c3c9dd; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60rem 30rem at 85% 110%, rgb(69 182 83 / 18%), transparent 60%); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; padding-block: clamp(4rem, 9vw, 7.5rem); }
+  .hero h1 { color: #fff; max-width: 15ch; }
+  .hero .lead { color: #c3c9dd; }
+  .actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 2rem; }
+  .actions .btn--ghost { color: #fff; }
+  .hero-mark { justify-self: end; width: min(100%, 380px); }
+  .mark-bars { display: flex; gap: 22px; margin-bottom: 1.5rem; }
+  .mark-bars span { height: 56px; background: var(--green); }
+  .mark-bars span:first-child { flex: 2.7; }
+  .mark-bars span:last-child { flex: 1; }
+  .mark-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgb(255 255 255 / 15%); }
+  .mark-list li { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.2rem, 1.6vw + 0.6rem, 1.75rem); color: #fff; letter-spacing: -0.02em; padding: 0.7rem 0; border-bottom: 1px solid rgb(255 255 255 / 15%); display: flex; justify-content: space-between; }
+  .mark-list li::after { content: ''; width: 10px; height: 10px; background: var(--green); align-self: center; }
+
+  .stats-band { background: var(--green); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 2rem 1.5rem; border-left: 1px solid rgb(13 42 18 / 18%); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat p { margin: 0; }
+  .num { font-family: var(--font-head); font-weight: 800; font-size: clamp(2rem, 3vw + 0.5rem, 3rem); line-height: 1; color: var(--navy-ink); }
+  .label { color: #10311a; font-weight: 500; margin-top: 0.5rem !important; }
+
+  .vision { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+  .sectors .sector { border-top: 2px solid var(--navy-deep); padding-top: 1.25rem; }
+  .idx { font-family: var(--font-head); font-weight: 800; color: var(--green); font-size: 0.9rem; }
+  .sector h3 { margin-top: 0.6rem; }
+  .sector p { color: var(--muted); }
+  .sector .by { font-size: 0.85rem; font-weight: 600; color: var(--olive); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .invest-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.5rem; align-items: center; }
+  .pillars { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgb(255 255 255 / 12%); border: 1px solid rgb(255 255 255 / 12%); }
+  .pillars li { background: var(--navy-deep); padding: 1.5rem; }
+  .pillars strong { display: block; font-family: var(--font-head); color: #fff; font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .pillars strong::before { content: ''; display: block; width: 28px; height: 5px; background: var(--green); margin-bottom: 0.9rem; }
+  .pillars span { color: #b6bdd4; font-size: 0.97rem; }
+
+  .careers { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .careers h2 { max-width: 20ch; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .vision, .invest-grid { grid-template-columns: 1fr; }
+    .hero-mark { justify-self: start; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat { border-top: 1px solid rgb(13 42 18 / 18%); }
+    .stat:nth-child(-n + 2) { border-top: 0; }
+  }
+  @media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
+</style>

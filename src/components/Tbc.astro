@@ -1,0 +1,8 @@
+---
+// Marks content still waiting on Begi Group's confirmation.
+// Hidden when PUBLIC_DRAFT_MARKERS=false (set that for launch).
+import { site } from '../data/site';
+interface Props { show?: boolean; label?: string }
+const { show = true, label = 'To confirm' } = Astro.props;
+---
+{show && site.showDraftMarkers && <span class="tbc" title="Placeholder content: to confirm with Begi Group">{label}</span>}

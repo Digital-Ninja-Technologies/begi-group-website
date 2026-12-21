@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Tbc from '../components/Tbc.astro';
+import { site } from '../data/site';
+
+const thesis = [
+  { title: 'Recurring, contract-based revenue', text: 'Facility management and cleaning are sold as multi-year service contracts with monthly billing, giving the group predictable income.' },
+  { title: 'Diversified across four sectors', text: 'Procurement, facility management, cleaning and energy serve different budgets and cycles, so no single market drives results.' },
+  { title: 'Large, under-served market', text: 'Corporate, industrial and institutional clients in Nigeria want service partners that work to international standards. Few do.' },
+  { title: 'Cross-selling across companies', text: 'A client who buys cleaning from Begi Clean is a natural client for BFM, and a procurement client of Begi Paramount for both.' },
+  { title: 'Digital operations', text: 'New platforms track every lead, inspection, work order and invoice, with accounting kept in one system of record.' },
+  { title: 'Experienced leadership', text: 'A founder-led group with a board that oversees strategy, risk and reporting.' },
+];
+---
+<Base title="Investors" description="Why invest in Begi Group, and how to make an investor or partnership enquiry.">
+  <PageHero eyebrow="Investors" title="Invest in the services Nigeria's businesses depend on." lead="Begi Group combines recurring service contracts with procurement and energy businesses, under one board." />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Investment thesis<Tbc /></p>
+      <h2>Why Begi Group</h2>
+      <div class="grid grid--3 thesis">
+        {thesis.map((t, i) => (
+          <div class="card">
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="enquiry">
+    <div class="wrap enquiry">
+      <div>
+        <p class="eyebrow">Investor enquiries</p>
+        <h2>Request investor information</h2>
+        <p>We do not publish detailed financial information on this website. Tell us about yourself and your interest; once our team has reviewed your enquiry, we will contact you and share the relevant information directly.</p>
+        <ol class="steps">
+          <li><strong>Send your enquiry</strong> using this form.</li>
+          <li><strong>We review it</strong>, usually within five working days.<Tbc /></li>
+          <li><strong>We share information</strong> directly with you, under confidentiality where needed.</li>
+        </ol>
+        <p class="direct">Or email <a href={`mailto:${site.contact.investorsEmail}`}>{site.contact.investorsEmail}</a><Tbc /></p>
+      </div>
+      <div class="card form-card">
+        <EnquiryForm kind="investor" fallbackEmail={site.contact.investorsEmail} />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thesis { margin-top: 2rem; }
+  .n { font-family: var(--font-head); font-weight: 800; color: var(--green); display: block; margin-bottom: 0.75rem; }
+  .enquiry { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: start; }
+  .steps { padding: 0; margin: 1.5rem 0; list-style: none; counter-reset: s; display: grid; gap: 1rem; }
+  .steps li { counter-increment: s; padding-left: 3rem; position: relative; color: var(--muted); }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -0.1rem; width: 2rem; height: 2rem; display: grid; place-items: center; background: var(--navy-deep); color: #fff; font-family: var(--font-head); font-weight: 800; border-radius: 50%; }
+  .steps strong { color: var(--ink); }
+  .form-card { padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: var(--shadow); }
+  @media (max-width: 900px) { .enquiry { grid-template-columns: 1fr; } }
+</style>
