@@ -9,7 +9,6 @@ export const site = {
     address: 'Head office address, Lagos, Nigeria',
     phone: '+234 000 000 0000',
     email: 'info@begigroup.com',
-    careersEmail: 'careers@begigroup.com',
     investorsEmail: 'investors@begigroup.com',
   },
   social: [] as { label: string; url: string }[],
@@ -22,8 +21,6 @@ export const nav = [
   { label: 'Our companies', href: '/companies' },
   { label: 'Leadership', href: '/leadership' },
   { label: 'Investors', href: '/investors' },
-  { label: 'Careers', href: '/careers' },
-  { label: 'News & impact', href: '/news' },
 ];
 
 // TBC: all four figures need confirming with Begi Group.

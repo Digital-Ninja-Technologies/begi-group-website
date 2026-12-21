@@ -2,13 +2,10 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CompanyCard from '../components/CompanyCard.astro';
-import NewsCard from '../components/NewsCard.astro';
 import Tbc from '../components/Tbc.astro';
 import { stats } from '../data/site';
 
 const companies = (await getCollection('companies')).sort((a, b) => a.data.order - b.data.order);
-const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
-const jobs = (await getCollection('jobs')).filter((j) => j.data.open);
 
 const sectors = [
   { name: 'Procurement & projects', text: 'Supply, tenders and project delivery for government, institutions and corporates.', company: 'Begi Paramount' },
@@ -115,31 +112,6 @@ const sectors = [
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">News & impact</p>
-          <h2>Latest from the group</h2>
-        </div>
-        <a class="link-arrow" href="/news">All news</a>
-      </div>
-      <div class="grid grid--3">
-        {news.map((p) => <NewsCard post={p} />)}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--mist">
-    <div class="wrap careers">
-      <div>
-        <p class="eyebrow">Careers</p>
-        <h2>Build your career across the group.</h2>
-        <p class="lead">From site teams to the boardroom, we hire people who take pride in doing the job properly. {jobs.length > 0 ? `${jobs.length} open role${jobs.length > 1 ? 's' : ''} right now.` : ''}</p>
-      </div>
-      <a class="btn btn--navy" href="/careers">See open roles</a>
-    </div>
-  </section>
 </Base>
 
 <style>
@@ -182,8 +154,6 @@ const sectors = [
   .pillars strong::before { content: ''; display: block; width: 28px; height: 5px; background: var(--green); margin-bottom: 0.9rem; }
   .pillars span { color: #b6bdd4; font-size: 0.97rem; }
 
-  .careers { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
-  .careers h2 { max-width: 20ch; }
 
   @media (max-width: 900px) {
     .hero-grid, .vision, .invest-grid { grid-template-columns: 1fr; }

@@ -5,7 +5,7 @@ Everything below is a placeholder or a guess. Each one shows a yellow "To confir
 ## Group
 - [ ] Domain (assumed `begigroup.com`)
 - [ ] Head office address, phone, email, office hours
-- [ ] Investor and careers email addresses (assumed investors@ and careers@)
+- [ ] Investor email address (assumed investors@)
 - [ ] Vision, mission and values wording
 - [ ] Group story and milestone years (About page)
 - [ ] Headline numbers: years in business (10+?), clients served (200+?)
@@ -27,10 +27,6 @@ Everything below is a placeholder or a guess. Each one shows a yellow "To confir
 ## Investors
 - [ ] Investment thesis points: confirm or rewrite
 - [ ] How long enquiry review takes (assumed five working days)
-
-## Careers and news
-- [ ] Real job openings (the two current ones are samples)
-- [ ] Real news and impact stories (the three current ones are drafts)
 
 ## Legal
 - [ ] Privacy notice reviewed against NDPA 2023

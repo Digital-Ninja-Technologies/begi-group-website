@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob, file } from 'astro/loaders';
+import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Every collection below is website content that the admin will manage later (PRD §13).
@@ -34,31 +34,4 @@ const people = defineCollection({
   }),
 });
 
-const news = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    category: z.enum(['News', 'Impact', 'Announcement']),
-    excerpt: z.string(),
-    company: z.string().optional(),
-    tbc: z.boolean().default(false),
-  }),
-});
-
-const jobs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/jobs' }),
-  schema: z.object({
-    title: z.string(),
-    company: z.string(),
-    location: z.string(),
-    type: z.enum(['Full-time', 'Part-time', 'Contract']),
-    level: z.enum(['Leadership', 'Management', 'Professional', 'Entry']),
-    summary: z.string(),
-    closes: z.coerce.date().optional(),
-    open: z.boolean().default(true),
-    tbc: z.boolean().default(false),
-  }),
-});
-
-export const collections = { companies, people, news, jobs };
+export const collections = { companies, people };

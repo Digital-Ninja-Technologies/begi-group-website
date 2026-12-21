@@ -1,6 +1,6 @@
 # Begi Group website
 
-Parent-company website for Begi Group (PRD §13): vision, companies, leadership and governance, investors, careers, news and impact, and contact.
+Parent-company website for Begi Group (PRD §13): vision, companies, leadership and governance, investors and contact.
 
 Built with [Astro](https://astro.build) as a static site: fast on 4G, good for SEO, and cheap to host anywhere.
 
@@ -30,8 +30,6 @@ All editable content lives in `src/content/` and `src/data/site.ts`, ready for a
 | --- | --- |
 | Companies (cards and links) | `src/content/companies.json` |
 | Founder, board, management | `src/content/people.json` |
-| News and impact stories | `src/content/news/*.md` |
-| Job openings | `src/content/jobs/*.md` (delete all to show "no current openings") |
 | Contact details, headline stats, menu | `src/data/site.ts` |
 
 See [CONTENT-TODO.md](CONTENT-TODO.md) for everything still waiting on Begi Group.
