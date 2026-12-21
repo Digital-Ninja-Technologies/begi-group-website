@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Tbc from '../components/Tbc.astro';
+import { getCollection } from 'astro:content';
+
+const rank = { founder: 0, management: 1, board: 2 } as const;
+const team = (await getCollection('people')).sort((a, b) => rank[a.data.group] - rank[b.data.group] || a.data.order - b.data.order);
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+
+const values = [
+  { name: 'Do it properly', text: 'We inspect before we quote, and we deliver what we quoted.' },
+  { name: 'Accountable', text: 'Every task, visit and invoice is recorded, so clients can see the work.' },
+  { name: 'Our people first', text: 'Trained, supervised and fairly treated teams do the best work.' },
+  { name: 'Built to last', text: 'We build companies, systems and relationships for the long term.' },
+];
+---
+<Base title="About" description="Who Begi Group is: our vision, values and how the group works with its companies.">
+  <PageHero eyebrow="About the group" title="A group built on doing the job properly." lead="Begi Group is the parent company of specialist businesses in procurement, facility management, cleaning and energy." />
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">Who we are</p>
+        <h2>Specialist companies, shared standards.</h2>
+      </div>
+      <div class="prose">
+        <p>Begi Group started with Begi Paramount, a procurement and supply business serving government, institutional and corporate clients. As clients asked for more, the group grew into facility management with BFM, professional cleaning with Begi Clean, and energy with Gavikina Energy.<Tbc /></p>
+        <p>Each company has its own leadership, brand and clients. The group sets shared standards for quality, safety, governance and technology, and gives each company the capital and support to win larger contracts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap grid grid--2 vm">
+      <div class="card">
+        <p class="eyebrow">Vision</p>
+        <h3>To build African service companies that last for generations.<Tbc /></h3>
+      </div>
+      <div class="card">
+        <p class="eyebrow">Mission</p>
+        <h3>To keep our clients' buildings, projects and supply chains running, to international standards, every day.<Tbc /></h3>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Our values<Tbc /></p>
+      <h2>What we hold ourselves to</h2>
+      <div class="grid grid--4 values">
+        {values.map((v) => <div class="value"><h3>{v.name}</h3><p>{v.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="team">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Our team</p>
+          <h2>The people behind the group</h2>
+        </div>
+        <a class="link-arrow" href="/leadership">Leadership & governance</a>
+      </div>
+      <div class="grid grid--4 team">
+        {team.map((p) => (
+          <article class="person card">
+            <div class="avatar" aria-hidden="true">{p.data.photo ? <img src={p.data.photo} alt="" /> : initials(p.data.name)}</div>
+            <h3>{p.data.name}<Tbc show={p.data.tbc} /></h3>
+            <p class="role">{p.data.role}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
+  .vm .card h3 { font-size: 1.5rem; line-height: 1.3; margin: 0; }
+  .values { margin-top: 2rem; }
+  .value { border-top: 4px solid var(--green); padding-top: 1.2rem; }
+  .value p { color: var(--muted); }
+  .team { margin-top: 0.5rem; }
+  .person { text-align: center; }
+  .avatar { width: 96px; height: 96px; margin: 0 auto 1.1rem; border-radius: 50%; background: var(--navy-deep); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 1.7rem; overflow: hidden; border: 3px solid var(--green); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .person h3 { margin-bottom: 0.3rem; }
+  .role { font-weight: 600; color: var(--green-dark); margin: 0; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 1rem; } }
+</style>

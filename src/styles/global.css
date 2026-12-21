@@ -1,0 +1,162 @@
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+
+/*
+  Begi Group brand (Brand Guide): navy #333C60, green #45B653, olive #666633,
+  light blue #00CCFF, orange #FF8F00. Logo navy is #212B54.
+  Fonts: TT Commons Extrabold (headings) and Bahnschrift (body). Neither is free
+  for the web, so Plus Jakarta Sans and Barlow stand in until licences are bought.
+*/
+:root {
+  --navy: #333c60;
+  --navy-deep: #212b54;
+  --navy-ink: #161d3a;
+  --green: #45b653;
+  --green-dark: #2f8f3c;
+  --olive: #666633;
+  --sky: #00ccff;
+  --orange: #ff8f00;
+  --ink: #1c2238;
+  --muted: #5a6178;
+  --line: #e2e5ee;
+  --paper: #ffffff;
+  --mist: #f4f6fa;
+
+  --font-head: 'TT Commons', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Bahnschrift', 'Barlow', system-ui, sans-serif;
+
+  --wrap: 1200px;
+  --radius: 6px;
+  --shadow: 0 1px 2px rgb(22 29 58 / 6%), 0 8px 24px rgb(22 29 58 / 8%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: var(--navy-deep); text-underline-offset: 3px; }
+a:hover { color: var(--green-dark); }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--navy-deep);
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2.25rem, 4.5vw + 1rem, 4rem); }
+h2 { font-size: clamp(1.75rem, 2.2vw + 1rem, 2.6rem); }
+h3 { font-size: 1.3rem; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+.section { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+.section--mist { background: var(--mist); }
+.section--navy { background: var(--navy-deep); color: #dfe3f0; }
+.section--navy h2, .section--navy h3 { color: #fff; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: var(--font-head); font-weight: 700; font-size: 0.8rem;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-dark);
+  margin-bottom: 1rem;
+}
+.eyebrow::before { content: ''; width: 6px; height: 1.1em; background: var(--green); }
+.section--navy .eyebrow, .hero .eyebrow { color: var(--green); }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 46rem; }
+.section--navy .lead { color: #c3c9dd; }
+
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.section-head h2 { margin: 0; max-width: 34rem; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-head); font-weight: 700; font-size: 0.98rem;
+  padding: 0.85rem 1.4rem; border-radius: var(--radius);
+  text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--green { background: var(--green); color: #0d2a12; }
+.btn--green:hover { background: #3aa047; color: #0d2a12; }
+.btn--navy { background: var(--navy-deep); color: #fff; }
+.btn--navy:hover { background: var(--navy); color: #fff; }
+.btn--ghost { border-color: currentColor; color: inherit; background: transparent; }
+.btn--ghost:hover { color: var(--green); }
+.link-arrow { font-family: var(--font-head); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.link-arrow::after { content: ' →'; }
+
+.grid { display: grid; gap: 1.5rem; }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.75rem; position: relative;
+}
+.card h3 { margin-bottom: 0.4rem; }
+.card p { color: var(--muted); }
+
+/* The two bars from the top of the BEGi wordmark, used as a brand motif */
+.bars { display: flex; gap: 10px; align-items: flex-end; }
+.bars span { display: block; height: 10px; background: var(--green); }
+.bars span:first-child { width: 72px; }
+.bars span:last-child { width: 26px; }
+
+.tbc {
+  display: inline-block; vertical-align: middle; margin-left: 0.4rem;
+  font: 600 0.68rem/1 var(--font-body); letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 0.3rem 0.45rem; border-radius: 3px;
+  background: #fff3c4; color: #6b5200; border: 1px dashed #c9a400;
+}
+
+.prose { max-width: 44rem; }
+.prose h2 { font-size: 1.5rem; margin-top: 2rem; }
+.prose ul { padding-left: 1.2rem; }
+.prose li { margin-bottom: 0.35rem; }
+
+/* Forms */
+.form { display: grid; gap: 1.1rem; }
+.form .row { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.field { display: grid; gap: 0.35rem; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+.field .hint { font-size: 0.85rem; color: var(--muted); }
+.field input, .field select, .field textarea {
+  font: inherit; color: var(--ink); background: #fff;
+  border: 1.5px solid #cfd4e2; border-radius: var(--radius); padding: 0.75rem 0.85rem; width: 100%;
+}
+::placeholder { color: #9aa1b5; opacity: 1; }
+.field select:required:invalid { color: #9aa1b5; }
+.field select option { color: var(--ink); }
+.field textarea { min-height: 140px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--navy); outline: 3px solid rgb(0 204 255 / 35%); outline-offset: 0; }
+.check { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.92rem; color: var(--muted); }
+.check input { margin-top: 0.3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--green-dark); }
+.form-status { padding: 1rem 1.1rem; border-radius: var(--radius); font-weight: 500; }
+.form-status[data-kind='ok'] { background: #e6f6e8; color: #1d5f27; }
+.form-status[data-kind='warn'] { background: #fff3c4; color: #6b5200; }
+.form-status[data-kind='error'] { background: #fde8e6; color: #8a2216; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--green); color: #0d2a12; padding: 0.6rem 1rem; z-index: 100; border-radius: var(--radius); font-weight: 600; }
+.skip:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

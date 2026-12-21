@@ -1,0 +1,64 @@
+---
+import { nav } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="Begi Group home">
+      <img src="/brand/begi-group-logo.svg" alt="Begi Group" width="112" height="52" />
+    </a>
+    <nav aria-label="Main">
+      <button class="menu-btn" aria-expanded="false" aria-controls="main-menu">
+        <span class="sr-only">Menu</span>
+        <span aria-hidden="true" class="burger"></span>
+      </button>
+      <ul id="main-menu">
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+        <li class="cta"><a class="btn btn--navy" href="/contact">Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / 96%); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 78px; }
+  .brand img { height: 46px; width: auto; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.25rem; }
+  li a:not(.btn) { display: block; padding: 0.5rem 0.75rem; font-family: var(--font-head); font-weight: 600; font-size: 0.95rem; color: var(--ink); text-decoration: none; border-radius: var(--radius); }
+  li a:not(.btn):hover { color: var(--green-dark); }
+  li a[aria-current='page'] { color: var(--green-dark); box-shadow: inset 0 -3px 0 var(--green); border-radius: 0; }
+  .cta { margin-left: 0.75rem; }
+  .cta .btn { padding: 0.65rem 1.1rem; }
+  .menu-btn { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; position: relative; }
+  .burger, .burger::before, .burger::after { position: absolute; left: 10px; width: 24px; height: 2.5px; background: var(--navy-deep); content: ''; transition: transform 0.2s; }
+  .burger { top: 21px; }
+  .burger::before { left: 0; top: -7px; }
+  .burger::after { left: 0; top: 7px; }
+  .menu-btn[aria-expanded='true'] .burger { background: transparent; }
+  .menu-btn[aria-expanded='true'] .burger::before { transform: translateY(7px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] .burger::after { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 1060px) {
+    .menu-btn { display: block; }
+    ul { display: none; position: absolute; left: 0; right: 0; top: 78px; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); padding: 0.5rem 1.25rem 1.25rem; box-shadow: var(--shadow); }
+    ul.open { display: flex; }
+    li a:not(.btn) { padding: 0.9rem 0.25rem; border-bottom: 1px solid var(--line); }
+    li a[aria-current='page'] { box-shadow: inset 4px 0 0 var(--green); padding-left: 0.9rem; }
+    .cta { margin: 1rem 0 0; }
+    .cta .btn { width: 100%; justify-content: center; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.getElementById('main-menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('open', !open);
+  });
+</script>

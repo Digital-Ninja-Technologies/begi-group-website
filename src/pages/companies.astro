@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CompanyCard from '../components/CompanyCard.astro';
+const companies = (await getCollection('companies')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Our companies" description="The companies of Begi Group: Begi Paramount, BFM, Begi Clean, and Gavikina Energy.">
+  <PageHero eyebrow="Our companies" title="Specialists in their field." lead="Each Begi company has its own leadership, brand and website. Visit them to request a service, book an inspection or partner with them." />
+  <section class="section section--mist">
+    <div class="wrap grid grid--3">
+      {companies.map((c) => <CompanyCard company={c} detailed />)}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap join">
+      <div>
+        <p class="eyebrow">Growing the group</p>
+        <h2>Building or running a business that fits?</h2>
+        <p class="lead">We look for companies that share our standards and serve the same clients. Talk to us about joining the group or partnering with one of our companies.</p>
+      </div>
+      <a class="btn btn--navy" href="/investors">Talk to us</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .join { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+</style>

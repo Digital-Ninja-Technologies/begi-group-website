@@ -1,0 +1,74 @@
+[
+  {
+    "id": "founder",
+    "name": "Founder's name",
+    "role": "Founder & Group Chairman",
+    "group": "founder",
+    "bio": "The founder's story goes here: where the group began, the first contract, and the conviction that Nigerian businesses deserve service partners that work to international standards. To be written with the founder.",
+    "tbc": true,
+    "order": 1
+  },
+  {
+    "id": "board-1",
+    "name": "Board member",
+    "role": "Non-Executive Director",
+    "group": "board",
+    "bio": "Short biography to be supplied.",
+    "tbc": true,
+    "order": 1
+  },
+  {
+    "id": "board-2",
+    "name": "Board member",
+    "role": "Non-Executive Director",
+    "group": "board",
+    "bio": "Short biography to be supplied.",
+    "tbc": true,
+    "order": 2
+  },
+  {
+    "id": "board-3",
+    "name": "Board member",
+    "role": "Independent Director",
+    "group": "board",
+    "bio": "Short biography to be supplied.",
+    "tbc": true,
+    "order": 3
+  },
+  {
+    "id": "mgmt-1",
+    "name": "Executive name",
+    "role": "Group Managing Director",
+    "group": "management",
+    "bio": "Short biography to be supplied.",
+    "tbc": true,
+    "order": 1
+  },
+  {
+    "id": "mgmt-2",
+    "name": "Executive name",
+    "role": "Group Finance Director",
+    "group": "management",
+    "bio": "Short biography to be supplied.",
+    "tbc": true,
+    "order": 2
+  },
+  {
+    "id": "mgmt-3",
+    "name": "Executive name",
+    "role": "Group Head of People",
+    "group": "management",
+    "bio": "Short biography to be supplied.",
+    "tbc": true,
+    "order": 3
+  },
+  {
+    "id": "mgmt-4",
+    "name": "Executive name",
+    "role": "Managing Director, BFM",
+    "group": "management",
+    "bio": "Short biography to be supplied.",
+    "tbc": true,
+    "order": 4
+  }
+]
