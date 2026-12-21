@@ -10,12 +10,12 @@ const success = kind === 'investor'
   <input type="hidden" name="form" value={kind} />
   <input type="hidden" name="ref" value="" />
   <div class="row">
-    <div class="field"><label for={`${kind}-name`}>Full name</label><input id={`${kind}-name`} name="name" required autocomplete="name" /></div>
-    <div class="field"><label for={`${kind}-org`}>Organisation{kind === 'contact' && ' (optional)'}</label><input id={`${kind}-org`} name="organisation" autocomplete="organization" required={kind === 'investor'} /></div>
+    <div class="field"><label for={`${kind}-name`}>Full name</label><input id={`${kind}-name`} name="name" required autocomplete="name" placeholder="e.g. Adaeze Okafor" /></div>
+    <div class="field"><label for={`${kind}-org`}>Organisation{kind === 'contact' && ' (optional)'}</label><input id={`${kind}-org`} name="organisation" autocomplete="organization" placeholder="Company or fund name" required={kind === 'investor'} /></div>
   </div>
   <div class="row">
-    <div class="field"><label for={`${kind}-email`}>Email</label><input id={`${kind}-email`} name="email" type="email" required autocomplete="email" /></div>
-    <div class="field"><label for={`${kind}-phone`}>Phone</label><input id={`${kind}-phone`} name="phone" type="tel" autocomplete="tel" required={kind === 'investor'} /></div>
+    <div class="field"><label for={`${kind}-email`}>Email</label><input id={`${kind}-email`} name="email" type="email" required autocomplete="email" placeholder="you@company.com" /></div>
+    <div class="field"><label for={`${kind}-phone`}>Phone</label><input id={`${kind}-phone`} name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required={kind === 'investor'} /></div>
   </div>
   {kind === 'investor' ? (
     <div class="row">
@@ -57,7 +57,7 @@ const success = kind === 'investor'
   )}
   <div class="field">
     <label for={`${kind}-message`}>{kind === 'investor' ? 'Tell us about your interest' : 'Message'}</label>
-    <textarea id={`${kind}-message`} name="message" required></textarea>
+    <textarea id={`${kind}-message`} name="message" required placeholder={kind === 'investor' ? 'What kind of investment or partnership are you interested in, and roughly what size?' : 'How can we help?'}></textarea>
   </div>
   <label class="check">
     <input type="checkbox" name="consent" value="yes" required />
