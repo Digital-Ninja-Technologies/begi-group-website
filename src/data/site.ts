@@ -25,7 +25,7 @@ export const nav = [
 
 // TBC: all four figures need confirming with Begi Group.
 export const stats = [
-  { value: '5', label: 'Companies in the group', tbc: false },
+  { value: '4', label: 'Companies in the group', tbc: false },
   { value: '4', label: 'Sectors served', tbc: false },
   { value: '10+', label: 'Years in business', tbc: true },
   { value: '200+', label: 'Clients served', tbc: true },

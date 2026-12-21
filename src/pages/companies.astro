@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import CompanyCard from '../components/CompanyCard.astro';
 const companies = (await getCollection('companies')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Our companies" description="The companies of Begi Group: Begi Paramount, BFM, Begi Clean, Gavikina Energy and Begi Star.">
+<Base title="Our companies" description="The companies of Begi Group: Begi Paramount, BFM, Begi Clean, and Gavikina Energy.">
   <PageHero eyebrow="Our companies" title="Specialists in their field." lead="Each Begi company has its own leadership, brand and website. Visit them to request a service, book an inspection or partner with them." />
   <section class="section section--mist">
     <div class="wrap grid grid--3">

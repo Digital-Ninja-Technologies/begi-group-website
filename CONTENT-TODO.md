@@ -13,10 +13,9 @@ Everything below is a placeholder or a guess. Each one shows a yellow "To confir
 - [ ] Photos: founder, board, management, sites and teams
 
 ## Companies
-- [ ] Which companies appear at launch, and whether Gavikina Energy and Begi Star are included (PRD §22)
 - [ ] BFM and Begi Clean website domains (assumed begifm.com, begiclean.com)
-- [ ] Gavikina Energy: description, services, website URL and logo
-- [ ] Begi Star: sector, description, logo
+- [ ] Gavikina Energy logo, and its custom domain (site metadata points to gavikinaenergy.com; currently linked to gavikina-website.vercel.app)
+- [ ] Switch BFM, Begi Clean and Begi Paramount from "Coming soon" to live links when their sites launch
 
 ## Leadership
 - [ ] Founder's name, title and story

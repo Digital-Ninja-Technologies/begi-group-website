@@ -14,7 +14,7 @@ const year = new Date().getFullYear();
       <h2>Our companies</h2>
       <ul>
         {companies.map((c) => (
-          <li>{c.data.url ? <a href={c.data.url} rel="noopener" target="_blank">{c.data.name}</a> : <span>{c.data.name}</span>}</li>
+          <li>{c.data.url && c.data.status === 'live' ? <a href={c.data.url} rel="noopener" target="_blank">{c.data.name}</a> : <span>{c.data.name}</span>}</li>
         ))}
       </ul>
     </div>

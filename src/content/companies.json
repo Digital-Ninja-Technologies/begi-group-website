@@ -4,10 +4,16 @@
     "name": "Begi Paramount",
     "sector": "Procurement & project delivery",
     "summary": "Sources, supplies and delivers for government, institutional and corporate clients, from single orders to full project contracts.",
-    "services": ["Procurement and general supply", "Government and institutional tenders", "Project contracts and delivery", "OEM partnerships and distribution"],
+    "services": [
+      "Procurement and general supply",
+      "Government and institutional tenders",
+      "Project contracts and delivery",
+      "OEM partnerships and distribution"
+    ],
     "url": "https://begiparamount.com",
     "logo": "/companies/begi-paramount.svg",
-    "order": 1
+    "order": 1,
+    "status": "coming-soon"
   },
   {
     "id": "bfm",
@@ -15,40 +21,49 @@
     "shortName": "BFM",
     "sector": "Facility management",
     "summary": "Runs the building so clients can run their business: maintenance, power, hygiene and amenities under one contract, tracked live.",
-    "services": ["Cleaning and hygiene", "Electrical, generators and power", "Plumbing and HVAC", "Waste management and pest control"],
+    "services": [
+      "Cleaning and hygiene",
+      "Electrical, generators and power",
+      "Plumbing and HVAC",
+      "Waste management and pest control"
+    ],
     "url": "https://begifm.com",
     "logo": "/companies/bfm.svg",
     "tbc": true,
-    "order": 2
+    "order": 2,
+    "status": "coming-soon"
   },
   {
     "id": "begi-clean",
     "name": "Begi Clean",
     "sector": "Professional cleaning",
     "summary": "Trained, supervised cleaning teams for offices, banks, factories, showrooms and residential estates, with quality audits on every site.",
-    "services": ["Office and commercial cleaning", "Industrial and post-construction cleaning", "Residential estates", "Quality-audited site teams"],
+    "services": [
+      "Office and commercial cleaning",
+      "Industrial and post-construction cleaning",
+      "Residential estates",
+      "Quality-audited site teams"
+    ],
     "url": "https://begiclean.com",
     "logo": "/companies/begi-clean.svg",
     "tbc": true,
-    "order": 3
+    "order": 3,
+    "status": "coming-soon"
   },
   {
     "id": "gavikina-energy",
     "name": "Gavikina Energy",
-    "sector": "Energy",
-    "summary": "The group's energy business. Description to be supplied by Gavikina Energy.",
-    "services": ["Services to confirm"],
-    "tbc": true,
-    "order": 4
-  },
-  {
-    "id": "begi-star",
-    "name": "Begi Star",
-    "sector": "Sector to confirm",
-    "summary": "A new company joining the Begi Group. More details soon.",
-    "services": [],
-    "status": "coming-soon",
-    "tbc": true,
-    "order": 5
+    "sector": "Solar energy",
+    "summary": "Solar power systems for homes, businesses and multi-site operations across Nigeria, sized from a measured load and installed by its own engineers.",
+    "services": [
+      "Free online energy assessment",
+      "Solar systems from 1.5 to 10 kVA",
+      "Installation and commissioning",
+      "Warranty and after-sales support"
+    ],
+    "tbc": false,
+    "order": 4,
+    "url": "https://gavikina-website.vercel.app",
+    "status": "live"
   }
 ]

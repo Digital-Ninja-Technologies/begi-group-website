@@ -9,6 +9,7 @@ const c = company.data;
   <div class="logo">
     {c.logo ? <img src={c.logo} alt={`${c.name} logo`} loading="lazy" /> : <span class="wordmark">{c.name}</span>}
   </div>
+  {c.status === 'coming-soon' && <span class="badge">Coming soon</span>}
   <p class="sector">{c.sector}</p>
   <h3>{c.shortName ? `${c.name} (${c.shortName})` : c.name}<Tbc show={c.tbc} /></h3>
   <p>{c.summary}</p>
@@ -17,7 +18,7 @@ const c = company.data;
   )}
   <div class="foot">
     {c.status === 'coming-soon'
-      ? <span class="soon">Coming soon</span>
+      ? <span class="soon">Website coming soon</span>
       : c.url
         ? <a class="link-arrow" href={c.url} target="_blank" rel="noopener">Visit {c.shortName ?? c.name}</a>
         : <span class="soon">Website to follow</span>}
@@ -34,6 +35,7 @@ const c = company.data;
   .services { padding: 0; list-style: none; margin: 0 0 1.25rem; display: grid; gap: 0.4rem; font-size: 0.95rem; }
   .services li { padding-left: 1.1rem; position: relative; }
   .services li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; background: var(--green); }
+  .badge { position: absolute; top: 1.1rem; right: 1.1rem; font-weight: 700; text-transform: uppercase; background: var(--orange); color: #3a2000; padding: 0.2rem 0.5rem; border-radius: 3px; font-size: 0.7rem; letter-spacing: 0.08em; }
   .foot { margin-top: auto; padding-top: 0.5rem; }
   .soon { font-family: var(--font-head); font-weight: 700; color: var(--muted); }
 </style>

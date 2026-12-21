@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Tbc from '../components/Tbc.astro';
 import { site } from '../data/site';
-const companies = (await getCollection('companies')).filter((c) => c.data.url).sort((a, b) => a.data.order - b.data.order);
+const companies = (await getCollection('companies')).filter((c) => c.data.url && c.data.status === 'live').sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Contact" description="Contact Begi Group's head office, or reach one of our companies directly.">
   <PageHero eyebrow="Contact" title="Talk to Begi Group." lead="For services, go straight to the company you need. For everything else, contact the group." />
