@@ -2,20 +2,17 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Tbc from '../components/Tbc.astro';
+import { getCollection } from 'astro:content';
+
+const rank = { founder: 0, management: 1, board: 2 } as const;
+const team = (await getCollection('people')).sort((a, b) => rank[a.data.group] - rank[b.data.group] || a.data.order - b.data.order);
+const initials = (n: string) => n.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 
 const values = [
   { name: 'Do it properly', text: 'We inspect before we quote, and we deliver what we quoted.' },
   { name: 'Accountable', text: 'Every task, visit and invoice is recorded, so clients can see the work.' },
   { name: 'Our people first', text: 'Trained, supervised and fairly treated teams do the best work.' },
   { name: 'Built to last', text: 'We build companies, systems and relationships for the long term.' },
-];
-// TBC: milestones need real years and events from Begi Group.
-const milestones = [
-  { year: 'Year', text: 'Begi Paramount founded: procurement and general supply.' },
-  { year: 'Year', text: 'First government and institutional tenders won.' },
-  { year: 'Year', text: 'Begi Clean launched for commercial cleaning.' },
-  { year: 'Year', text: 'BFM formed to deliver full facility management.' },
-  { year: '2026', text: 'Group-wide digital platforms programme begins.' },
 ];
 ---
 <Base title="About" description="Who Begi Group is: our vision, values and how the group works with its companies.">
@@ -57,13 +54,24 @@ const milestones = [
     </div>
   </section>
 
-  <section class="section section--navy">
+  <section class="section section--mist" id="team">
     <div class="wrap">
-      <p class="eyebrow">Our story<Tbc /></p>
-      <h2>Milestones</h2>
-      <ol class="timeline">
-        {milestones.map((m) => <li><span class="yr">{m.year}</span><p>{m.text}</p></li>)}
-      </ol>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Our team</p>
+          <h2>The people behind the group</h2>
+        </div>
+        <a class="link-arrow" href="/leadership">Leadership & governance</a>
+      </div>
+      <div class="grid grid--4 team">
+        {team.map((p) => (
+          <article class="person card">
+            <div class="avatar" aria-hidden="true">{p.data.photo ? <img src={p.data.photo} alt="" /> : initials(p.data.name)}</div>
+            <h3>{p.data.name}<Tbc show={p.data.tbc} /></h3>
+            <p class="role">{p.data.role}</p>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 </Base>
@@ -74,10 +82,11 @@ const milestones = [
   .values { margin-top: 2rem; }
   .value { border-top: 4px solid var(--green); padding-top: 1.2rem; }
   .value p { color: var(--muted); }
-  .timeline { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; border-top: 2px solid rgb(255 255 255 / 20%); }
-  .timeline li { padding: 1.5rem 1.25rem 0 0; position: relative; }
-  .timeline li::before { content: ''; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; background: var(--green); }
-  .yr { font-family: var(--font-head); font-weight: 800; font-size: 1.6rem; color: #fff; }
-  .timeline p { color: #c3c9dd; margin-top: 0.4rem; }
+  .team { margin-top: 0.5rem; }
+  .person { text-align: center; }
+  .avatar { width: 96px; height: 96px; margin: 0 auto 1.1rem; border-radius: 50%; background: var(--navy-deep); color: #fff; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 1.7rem; overflow: hidden; border: 3px solid var(--green); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .person h3 { margin-bottom: 0.3rem; }
+  .role { font-weight: 600; color: var(--green-dark); margin: 0; }
   @media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: 1rem; } }
 </style>

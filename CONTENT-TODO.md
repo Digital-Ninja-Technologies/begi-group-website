@@ -7,7 +7,7 @@ Everything below is a placeholder or a guess. Each one shows a yellow "To confir
 - [ ] Head office address, phone, email, office hours
 - [ ] Investor email address (assumed investors@)
 - [ ] Vision, mission and values wording
-- [ ] Group story and milestone years (About page)
+- [ ] Group story (About page)
 - [ ] Headline numbers: years in business (10+?), clients served (200+?)
 - [ ] Social media links
 - [ ] Photos: founder, board, management, sites and teams
